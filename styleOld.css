@@ -1,0 +1,229 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* .dawning-of-a-new-day-regular {
+  font-family: "Dawning of a New Day", cursive;
+  font-weight: 400;
+  font-style: normal;
+} */
+
+/* .homemade-apple-regular {
+  font-family: "Homemade Apple", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.cedarville-cursive-regular {
+  font-family: "Cedarville Cursive", cursive;
+  font-weight: 400;
+  font-style: normal;
+} */
+
+body {
+  color: #1e2622;
+  background-image: url("images/paper-texture1.jpg");
+  font-family: "Fraunces";
+}
+
+section {
+  padding: 100px 10%;
+}
+
+h1 {
+  font-size: 5rem;
+  /* text-align: center; */
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 3rem;
+    font-family: "Special Elite";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.hero h1 {
+    text-align: center;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 400;
+    /* font-family: "Homemade Apple"; */
+    font-family: "Cedarville Cursive";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.hero p {
+    text-align: center;
+    margin-top: 1rem;
+    opacity: .7;
+    text-align: center;
+    font-family: "Cedarville Cursive";
+}
+
+.stat-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+
+  gap: 20px;
+}
+
+.stat-card,
+.content-card {
+  background: white;
+
+  padding: 2rem;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 10px 25px rgba(0,0,0,.08);
+}
+
+.content-card::before {
+
+  content: "";
+
+  position: absolute;
+
+  width: 80px;
+  height: 20px;
+
+  background: rgba(255,255,255,.5);
+
+}
+
+/* .big-stat {
+
+  text-align:center;
+
+  min-height:70vh;
+
+  display:flex;
+
+  flex-direction:column;
+
+  justify-content:center;
+
+} */
+
+.stat-card span {
+  font-size: 4rem;
+  font-weight: bold;
+}
+
+.stat-card:nth-child(odd) {
+  transform: rotate(-2deg);
+}
+
+.stat-card:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.photo-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3,1fr);
+
+  gap: 20px;
+}
+
+.polaroid {
+    width: 280px;
+    background: white;
+    padding: 12px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.15);
+
+    left: 10%;
+    top: 0;
+
+    /* transform: rotate(-4deg); */
+}
+
+.polaroid img {
+    width: 100%;
+    display: block;
+}
+
+.polaroid span {
+    display: block;
+    margin-top: 10px;
+    text-align: center;
+}
+
+
+.note {
+    width: 300px;
+
+    background: #fff5a8;
+    padding: 2rem;
+
+    left: 45%;
+    top: 150px;
+
+    transform: rotate(2deg);
+
+    box-shadow: 0 10px 25px rgba(0,0,0,.1);
+}
+
+.littleNote {
+    width: 150px;
+    background: #fff5a8;
+    padding: 5px;
+    transform: rotate(2deg);
+
+    box-shadow: 0 10px 25px rgba(0,0,0,.1);
+    float: right;
+}
+
+.tilted {
+    width: 320px;
+    right: 5%;
+    top: 80px;
+    transform: rotate(8deg);
+}
+
+.polaroid:nth-child(odd) {
+  transform: rotate(-2deg);
+}
+
+.polaroid:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.tilted img {
+    width: 100%;
+    display: block;
+}
+
+/* .reveal {
+
+  opacity:0;
+
+  transform:translateY(50px);
+
+  transition:1s;
+
+}
+
+.reveal.active {
+
+  opacity:1;
+
+  transform:none;
+
+} */

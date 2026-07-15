@@ -1,0 +1,876 @@
+/* =====================================================
+   OUR YEAR WRAPPED
+===================================================== */
+
+:root{
+
+  --paper:#efe4d2;
+
+  --paper2:#ead8bc;
+
+  --text:#4d4036;
+
+  --brown:#7d5b47;
+
+  --dustyRose:#bf7b74;
+
+  --sage:#80956c;
+
+  --mustard:#d7b15c;
+
+}
+
+/* :root{
+    
+
+    --paper:#f7f3ec;
+    --paper2:#f2ebe1;
+    --green:#355846;
+    --accent:#b46355;
+    --text:#2d2d2d;
+
+    --shadow:
+        0 12px 30px rgba(0,0,0,.12);
+
+} */
+
+/* ===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+
+    scroll-behavior:smooth;
+    scroll-snap-type:y mandatory;
+
+}
+
+body{
+
+    background:var(--paper);
+
+    color:var(--text);
+
+    font-family:"Patrick Hand",cursive;
+
+    overflow-y:scroll;
+
+}
+
+/* Optional paper texture */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    background:url("images/paper-texture1.jpg");
+
+    background-size:cover;
+
+    opacity:.08;
+
+    pointer-events:none;
+
+    z-index:-1;
+
+}
+
+/* ===================================================== */
+
+.panel{
+
+    min-height:100vh;
+
+    scroll-snap-align:start;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:70px;
+
+    padding:80px;
+
+    position:relative;
+
+}
+
+/* ===================================================== */
+
+.paper{
+
+    background:#f6eddc;
+
+    border:none;
+
+    border-radius:2px;
+
+    box-shadow:
+
+        4px 5px 12px rgba(0,0,0,.12);
+
+    transform:rotate(-.5deg);
+
+    width:min(1050px,92vw);
+
+    min-height:200px;
+
+    padding:70px;
+
+    background:#f7edd8;
+
+    position:relative;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+}
+
+.paper-large{
+
+    min-height:780px;
+
+}
+
+.paper-medium{
+
+    min-height:600px;
+
+}
+
+.paper-small{
+
+    min-height:450px;
+
+}
+
+.paper-wide{
+
+    min-height:500px;
+
+}
+
+.panel:nth-child(even) .paper{
+
+    transform:rotate(.8deg);
+
+}
+
+.panel:nth-child(odd) .paper{
+
+    transform:rotate(-.7deg);
+
+}
+
+.paper::before{
+
+    content:"";
+
+    /* position:absolute; */
+
+    width:110px;
+
+    height:28px;
+
+    /* background:rgba(255,255,255,.55); */
+    background:#efe3a4;
+
+    /* top:-14px;
+
+    left:45%;
+
+    transform:rotate(-deg); */
+
+    opacity:.8;
+
+    transform:rotate(-8deg);
+
+
+}
+
+.paper::after{
+
+content:"";
+
+position:absolute;
+
+right:40px;
+top:-10px;
+
+width:80px;
+height:25px;
+
+background:#cfd7b4;
+
+transform:rotate(6deg);
+
+}
+
+.narrow{
+
+    max-width:750px;
+
+}
+
+/* ===================================================== */
+
+h1{
+
+    font-family:"Special Elite",serif;
+
+    font-size:clamp(4rem,10vw,8rem);
+
+    line-height:1;
+
+}
+
+h2{
+
+    font-family:"Special Elite",serif;
+
+    font-size:3.3rem;
+
+    margin-bottom:35px;
+
+}
+
+h3{
+
+    margin-bottom:12px;
+
+}
+
+.small-heading{
+
+    letter-spacing:5px;
+
+    font-size:.8rem;
+
+    margin-bottom:25px;
+
+}
+
+.subtitle{
+
+    margin-top:25px;
+
+    opacity:.65;
+
+}
+
+/* ===================================================== */
+
+.hero{
+
+    text-align:center;
+
+}
+
+.hero .paper{
+
+    /* min-height:40vh; */
+
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+}
+
+.scroll-down{
+
+    margin-top:50px;
+
+    opacity:.6;
+
+    animation:bounce 2s infinite;
+
+}
+
+@keyframes bounce{
+
+    50%{
+
+        transform:translateY(10px);
+
+    }
+
+}
+
+/* ===================================================== */
+
+.timer-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:30px;
+
+    margin:40px 0;
+
+}
+
+.timer-grid div{
+
+    text-align:center;
+
+}
+
+.timer-grid span{
+
+    display:block;
+
+    font-size:4rem;
+
+    font-weight:900;
+
+    color:var(--green);
+
+}
+
+.timer-grid label{
+
+    opacity:.7;
+
+}
+
+.heartbeat{
+
+    font-size:1.2rem;
+
+}
+
+/* ===================================================== */
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:
+
+        repeat(auto-fit,minmax(220px,1fr));
+
+    gap:30px;
+
+}
+
+.stat{
+
+    background:var(--paper2);
+
+    border-radius:18px;
+
+    padding:40px;
+
+    text-align:center;
+
+    transition:.3s;
+
+    position:relative;
+
+}
+
+.stat::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:70px;
+
+    height:20px;
+
+    background:rgba(255,255,255,.55);
+
+    left:50%;
+
+    transform:translateX(-50%) rotate(-5deg);
+
+    top:-10px;
+
+}
+
+.stat:hover{
+
+    transform:
+
+        translateY(-8px)
+
+        rotate(-2deg);
+
+}
+
+.counter{
+
+    display:block;
+
+    font-size:4rem;
+
+    font-weight:900;
+
+    color:var(--green);
+
+}
+
+.stat p{
+
+    margin-top:15px;
+
+}
+
+.stat:nth-child(1){
+
+transform:rotate(-3deg);
+
+}
+
+.stat:nth-child(2){
+
+transform:rotate(2deg);
+
+}
+
+.stat:nth-child(3){
+
+transform:rotate(-1deg);
+
+}
+
+/* ===================================================== */
+
+.receipt{
+
+    width:520px;
+
+    background:white;
+
+    padding:55px;
+
+    box-shadow:var(--shadow);
+
+    position:relative;
+
+    border-radius:10px;
+
+}
+
+.receipt::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-18px;
+
+    width:100%;
+
+    height:18px;
+
+    background:
+
+    repeating-linear-gradient(
+
+        -45deg,
+
+        white 0px,
+
+        white 8px,
+
+        transparent 8px,
+
+        transparent 16px
+
+    );
+
+}
+
+.receipt ul{
+
+    margin-top:30px;
+
+    padding-left:20px;
+
+}
+
+.receipt li{
+
+    margin-bottom:15px;
+
+}
+
+.food-page{
+
+position:relative;
+
+width:1100px;
+
+height:700px;
+
+}
+
+.receipt{
+
+position:absolute;
+
+left:70px;
+
+top:120px;
+
+}
+
+.polaroid{
+
+position:absolute;
+
+right:140px;
+
+top:80px;
+
+}
+
+.flower{
+
+position:absolute;
+
+left:420px;
+
+top:420px;
+
+width:70px;
+
+transform:rotate(18deg);
+
+}
+
+.sticky-note{
+
+position:absolute;
+
+right:90px;
+
+bottom:90px;
+
+}
+
+/* ===================================================== */
+
+.passport{
+
+    width:650px;
+
+    background:#dfe8de;
+
+    border:6px solid var(--green);
+
+    border-radius:16px;
+
+    padding:60px;
+
+    box-shadow:var(--shadow);
+
+}
+
+/* ===================================================== */
+
+.polaroid{
+
+    width:240px;
+
+    background:white;
+
+    padding:12px 12px 50px;
+
+    box-shadow:var(--shadow);
+
+    transition:.3s;
+
+}
+
+.polaroid img{
+
+    width:100%;
+
+    display:block;
+
+}
+
+.polaroid p{
+
+    margin-top:20px;
+
+    text-align:center;
+
+    font-family:"Caveat",cursive;
+
+    font-size:1.5rem;
+
+}
+
+.rotate-right{
+
+    transform:rotate(6deg);
+
+}
+
+.rotate-left{
+
+    transform:rotate(-5deg);
+
+}
+
+.polaroid:hover{
+
+    transform:
+
+        rotate(0deg)
+
+        scale(1.05);
+
+}
+
+
+/* entertainment new */
+
+.memory-board{
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:40px;
+
+margin-top:40px;
+
+align-items:start;
+
+}
+
+.ticket{
+
+background:#f4d8a9;
+
+padding:25px;
+
+transform:rotate(-2deg);
+
+box-shadow:3px 4px 10px rgba(0,0,0,.15);
+
+}
+
+.sticky-note{
+
+background:#fff7a5;
+
+padding:25px;
+
+font-family:"Patrick Hand";
+
+transform:rotate(3deg);
+
+box-shadow:3px 4px 10px rgba(0,0,0,.12);
+
+}
+
+.cassette{
+
+background:#ddd;
+
+padding:25px;
+
+border-radius:8px;
+
+transform:rotate(-4deg);
+
+}
+
+/* ===================================================== */
+
+.award{
+
+    margin-bottom:25px;
+
+    background:linear-gradient(
+
+        #fae9a7,
+
+        #e3c164
+
+    );
+
+    padding:35px;
+
+    border-radius:16px;
+
+    font-weight:bold;
+
+    box-shadow:var(--shadow);
+
+}
+
+/* ===================================================== */
+
+#envelope,
+
+#gift{
+
+    width:180px;
+
+    display:block;
+
+    margin:auto;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+#envelope:hover,
+
+#gift:hover{
+
+    transform:scale(1.06);
+
+}
+
+#letter,
+
+#giftReveal{
+
+    display:none;
+
+    margin-top:40px;
+
+}
+
+#letter{
+
+    background:var(--paper);
+
+    padding:40px;
+
+    border-radius:15px;
+
+    font-family:"Caveat",cursive;
+
+    font-size:1.6rem;
+
+}
+
+/* ===================================================== */
+
+button{
+
+    margin-top:25px;
+
+    border:none;
+
+    background:var(--green);
+
+    color:white;
+
+    padding:16px 32px;
+
+    border-radius:999px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    font-size:1rem;
+
+}
+
+button:hover{
+
+    transform:translateY(-3px);
+
+}
+
+/* ===================================================== */
+/* Reveal animation */
+/* ===================================================== */
+
+.panel{
+
+    opacity:0;
+
+    transform:translateY(40px);
+
+    transition:
+
+        opacity .8s,
+
+        transform .8s;
+
+}
+
+.panel.show{
+
+    opacity:1;
+
+    transform:none;
+
+}
+
+/* ===================================================== */
+
+@media(max-width:900px){
+
+.panel{
+
+    padding:40px 25px;
+
+    flex-direction:column;
+
+}
+
+.paper{
+
+    padding:40px;
+
+}
+
+
+.stats{
+
+    grid-template-columns:1fr;
+
+}
+
+.timer-grid{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+.receipt,
+
+.passport{
+
+    width:100%;
+
+}
+
+.polaroid{
+
+    width:70%;
+
+}
+
+}

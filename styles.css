@@ -1,0 +1,1797 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+
+scroll-behavior:smooth;
+scroll-snap-type:y mandatory;
+
+}
+
+:root{
+
+--paper:#efe4d2;
+
+--cream:#f7f1e8;
+
+--kraft:#e3cfb2;
+
+--ink:#473d35;
+
+--brown:#765746;
+
+--sage:#88967b;
+
+--rose:#bf8478;
+
+--gold:#d7b267;
+
+--shadow:0 12px 28px rgba(0,0,0,.12);
+
+}
+
+/* body */
+
+body{
+
+background:var(--paper);
+/* background:url(images/paper-texture3.jpg); */
+
+
+
+/* font-family:"Newsreader",serif; */
+font-family: "Homemade Apple", cursive;
+
+color:var(--ink);
+
+overflow-x:hidden;
+
+}
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+inset:0;
+
+background:url(images/paper-texture3.jpg);
+
+opacity:.4;
+
+pointer-events:none;
+
+z-index:-2;
+
+
+}
+
+/* every page */
+
+.spread{
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:60px;
+
+scroll-snap-align:start;
+
+position:relative;
+
+}
+
+.typewriter-box {
+  /* Reserves a constant height so elements below it never jump */
+  min-height: 120px; 
+  
+  /* Keeps the box layout stable */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+#typewriter {
+  margin: 0;
+  padding: 0;
+}
+
+/* Give the empty spans a baseline visibility height before typing starts */
+#line1, #line2 {
+  display: inline-block;
+  min-height: 1.2em; 
+}
+
+
+/* scrapbook */
+
+.page{
+
+position:relative;
+
+width:min(1200px,95vw);
+
+min-height:760px;
+
+padding:70px;
+
+background:#f7edd8;
+
+box-shadow:var(--shadow);
+
+overflow:visible;
+
+}
+
+/* hero */
+
+.cover{
+
+/* background:#efe4d2; */
+/* background:url(images/paper-texture3.jpg); */
+overflow-x:hidden;
+
+}
+
+.cover .page{
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+background:#efe4d2;
+
+}
+
+/* notebook  */
+.notebook .page{
+
+background:
+
+repeating-linear-gradient(
+
+to bottom,
+
+#f4f0e8,
+
+#f4f0e8 42px,
+
+#d9e5f8 43px,
+
+#d9e5f8 44px
+
+);
+
+}
+
+.heartbeat{
+  font-family:"Shadows Into Light";
+  padding-left: 20px;
+  font-size: 1.5rem;
+}
+
+/* binder holes */
+
+.binder{
+
+position:absolute;
+
+left:25px;
+
+top:0;
+
+width:28px;
+
+height:100%;
+
+background:
+
+repeating-radial-gradient(
+
+circle,
+
+transparent 0,
+
+transparent 10px,
+
+#c6b39a 10px,
+
+#c6b39a 13px,
+
+transparent 13px,
+
+transparent 70px
+
+);
+
+}
+
+.corkboard .page{
+
+
+/* background:url("images/yellow-sandy-texture.jpg"); */
+background:#cca177;
+/* 
+
+background-size:cover; */
+  position: relative; /* Creates a boundary for the background layer */
+  isolation: isolate; /* Keeps your text on top of the background */
+
+    /* 1. Turn the page into a flex container */
+  display: flex;
+  flex-wrap: wrap;       /* Allows cards to wrap to the next row */
+  gap: 30px;             /* Space between your Post-it notes */
+  padding: 40px;         /* Padding inside the corkboard */
+  padding-top: 100px;      /* Extra padding at the top for aesthetics */
+  align-items: flex-start; /* Prevents cards from stretching vertically */
+
+}
+
+.corkboard .page::before {
+  content: ""; /* Required to make the layer appear */
+  position: absolute;
+  inset: 0; /* Perfectly stretches the background to fill the page */
+  z-index: -1; /* Pushes the image behind text */
+  
+  /* original background image properties moved here */
+  background-image: url("images/yellow-sandy-texture.jpg");
+  background-size: cover;
+  
+  /* Add opacity here */
+  opacity: 0.4; 
+}
+
+/* stats */
+.counter {
+  font-weight: bold;
+}
+
+.stat-card{
+
+  font-family: "Shadows Into Light";
+  font-size: 30px;
+  text-align: center;
+
+  margin: 20px;
+
+background:#f8f3e7;
+
+padding:35px;
+
+min-height:180px;
+
+ /* 2. Give the cards a width so multiple fit on a row */
+  width: 200px;          /* Adjust this size based on your design preference */
+  flex-grow: 0;          /* Prevents cards from stretching out of proportion */
+  flex-shrink: 0;
+
+box-shadow:4px 5px 10px rgba(0,0,0,.15);
+
+position:relative;
+
+transition:.25s;
+
+}
+
+.stat-card:hover{
+
+transform:translateY(-5px) scale(1.02);
+
+}
+
+.stat-card:nth-child(6){
+
+margin-top:15px;
+
+}
+
+.stat-card:nth-child(4){
+
+margin-top:-10px;
+
+}
+
+.cork-note{
+
+
+bottom:45px;
+
+right:60px;
+
+font-size:1.5rem;
+
+transform:rotate(-4deg);
+
+}
+
+/* push pins */
+.pushpin{
+
+position:absolute;
+
+width:18px;
+
+height:18px;
+
+border-radius:50%;
+
+background:#b33d3d;
+
+box-shadow:
+
+0 2px 5px rgba(0,0,0,.35);
+
+z-index:10;
+
+}
+
+.pin1{
+
+left:420px;
+
+bottom:290px;
+
+}
+
+.pin2{
+
+right:200px;
+
+top:130px;
+
+}
+
+.pin3{
+  right:480px;
+  bottom: 285px;
+  background: #c480e6;
+}
+
+/* headings */
+
+h1{
+
+font-family:"Special Elite";
+/* font-family:"Cedarville Cursive"; */
+
+font-size:clamp(4rem,8vw,7rem);
+
+font-weight:400;
+
+margin:20px 0;
+
+}
+
+h2{
+
+font-family:"Homemade Apple", cursive;
+
+font-size:3rem;
+
+margin-bottom:40px;
+
+}
+
+.cover-heading{
+
+letter-spacing:6px;
+
+font-size:.8rem;
+
+margin-bottom:25px;
+
+}
+
+.subtitle{
+
+opacity:.7;
+
+margin-top:20px;
+
+}
+
+/* timer */
+
+.timer-grid{
+
+display:grid;
+
+grid-template-columns:repeat(4,1fr);
+
+gap:30px;
+
+margin:60px 0;
+
+}
+
+.timer-grid div{
+
+text-align:center;
+
+}
+
+.timer-grid span{
+
+display:block;
+
+font-size:4rem;
+
+font-family:"Special Elite";
+
+color:var(--brown);
+
+}
+
+.timer-grid label{
+
+font-family:"Patrick Hand";
+
+font-size:1.3rem;
+
+}
+
+/* polaroid */
+
+.polaroid{
+
+position:absolute;
+
+background:white;
+
+padding:12px 12px 48px;
+
+width:215px;
+
+box-shadow:
+
+0 10px 18px rgba(0,0,0,.18);
+
+transition:.3s;
+
+}
+
+.polaroid img{
+
+display:block;
+
+width:100%;
+
+height:220px;
+
+object-fit:cover;
+
+}
+
+.polaroid:hover{
+
+transform:
+
+translateY(-6px)
+
+rotate(0deg)
+
+scale(1.03);
+
+}
+
+.polaroid p{
+
+margin-top:15px;
+
+font-family:"Caveat";
+
+text-align:center;
+
+font-size:1.4rem;
+
+}
+
+.hero-photo{
+
+left:60px;
+
+top:400px;
+
+}
+
+.rotate-left{
+
+transform:rotate(-5deg);
+
+}
+
+.rotate-right{
+
+transform:rotate(2deg);
+
+}
+
+/* tape */
+
+.tape{
+
+position:absolute;
+
+width:95px;
+
+height:28px;
+
+background:
+
+linear-gradient(
+
+rgba(250,241,185,.92),
+
+rgba(236,224,170,.92)
+
+);
+
+border-left:1px solid rgba(255,255,255,.3);
+
+border-right:1px solid rgba(120,100,50,.08);
+
+box-shadow:
+
+0 2px 5px rgba(0,0,0,.08);
+
+opacity:.95;
+
+z-index:100;
+
+}
+
+.tape-left{
+
+top:-14px;
+
+left:70px;
+
+transform:rotate(-10deg);
+
+}
+
+.tape-right{
+
+top:-12px;
+
+right:80px;
+
+transform:rotate(8deg);
+
+}
+
+.mini-tape{
+
+position:absolute;
+
+width:65px;
+
+height:18px;
+
+background:rgba(234,220,164,.75);
+
+top:-10px;
+
+left:50%;
+
+transform:
+
+translateX(-50%)
+
+rotate(-6deg);
+
+}
+
+/* flower */
+
+.flower{
+
+position:absolute;
+
+width:90px;
+
+opacity:.8;
+
+}
+
+.flower-right{
+
+right:60px;
+
+bottom:60px;
+
+transform:rotate(18deg);
+
+}
+
+.mochi{
+  position:absolute;
+  width: 200px;
+  opacity: .8;
+  left: 100px;
+  top: 50px;
+}
+
+/* notes */
+
+.note{
+
+position:absolute;
+
+font-family:"Caveat";
+
+font-size:1.3rem;
+
+color:#7b6453;
+
+}
+
+.hero-note{
+
+right:100px;
+
+top:100px;
+
+transform:rotate(7deg);
+
+}
+
+.bottom-note{
+
+right:70px;
+
+bottom:30px;
+
+transform:rotate(-5deg);
+
+}
+
+/* food background */
+.food .page{
+
+background:#efe4d2;
+
+}
+
+.receipt{
+
+position:absolute;
+
+left:70px;
+
+top:200px;
+
+width:420px;
+
+background:white;
+
+padding:45px;
+padding-top:80px;
+
+box-shadow:var(--shadow);
+
+font-family:"Special Elite";
+
+}
+
+.receipt::after{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+bottom:-16px;
+
+width:100%;
+
+height:18px;
+
+background:
+
+repeating-linear-gradient(
+
+-45deg,
+
+white 0px,
+
+white 8px,
+
+transparent 8px,
+
+transparent 16px
+
+);
+
+}
+
+.food-photo-1{
+
+top:110px;
+
+right:90px;
+
+}
+
+.food-photo-2{
+
+top:380px;
+
+right:280px;
+
+}
+
+.food-photo-3{
+  top: 90px;
+  right:440px;
+}
+
+/* sticky note */
+.sticky-note{
+
+position:absolute;
+
+right:280px;
+
+top:50px;
+
+width:180px;
+
+padding:22px;
+
+background:#fff3a9;
+
+font-family:"Patrick Hand";
+
+font-size:1.4rem;
+
+box-shadow:3px 4px 10px rgba(0,0,0,.12);
+
+transform:rotate(-4deg);
+
+}
+
+/* scroll text */
+
+.scroll-down{
+
+margin-top:70px;
+
+font-family:"Patrick Hand";
+
+font-size:1.4rem;
+
+opacity:.6;
+
+}
+
+/* menu card */
+.menu-card{
+
+position:absolute;
+
+left:510px;
+
+bottom:80px;
+
+width:170px;
+
+padding:20px;
+
+background:#e6d6b8;
+
+text-align:center;
+
+font-family:"Patrick Hand";
+
+transform:rotate(3deg);
+
+box-shadow:var(--shadow);
+
+}
+
+/* coffee stain */
+.coffee-ring{
+
+position:absolute;
+
+right:270px;
+
+bottom:170px;
+
+width:90px;
+
+height:90px;
+
+border:
+
+7px solid
+
+rgba(117,84,48,.13);
+
+border-radius:50%;
+
+}
+
+/* food flower */
+.flower-food{
+
+left:430px;
+
+bottom:90px;
+
+width:75px;
+
+}
+
+/* little heart */
+.food-heart{
+
+right:130px;
+
+top:420px;
+
+font-size:36px;
+
+color:#d98a90;
+
+}
+
+/* decorative library */
+.star{
+
+position:absolute;
+
+font-size:28px;
+
+color:#e1b84d;
+
+opacity:.8;
+
+}
+
+
+.heart{
+
+position:absolute;
+
+font-size:26px;
+
+color:#c97b7b;
+
+opacity:.75;
+
+}
+
+.arrow{
+
+position:absolute;
+
+font-family:"Patrick Hand";
+
+font-size:2rem;
+
+color:#766456;
+
+}
+
+/* passport page */
+.travel .page{
+
+background:#d8e2d5;
+
+}
+
+.passport-book{
+
+position:absolute;
+
+left:80px;
+
+top:180px;
+
+width:380px;
+
+padding:45px;
+
+background:#365648;
+
+color:white;
+
+border-radius:8px;
+
+box-shadow:var(--shadow);
+
+}
+
+.passport-book::before{
+
+content:"";
+
+position:absolute;
+
+inset:12px;
+
+border:2px solid rgba(215,178,103,.45);
+
+pointer-events:none;
+
+}
+
+.passport-book h3{
+
+font-family:"Special Elite";
+
+margin-bottom:30px;
+
+font-size:1.4rem;
+
+letter-spacing:1px;
+
+}
+
+.passport-line{
+
+  font-family: "Shadows Into Light";
+
+display:flex;
+
+justify-content:space-between;
+
+margin-bottom:18px;
+
+font-size:1.1rem;
+
+}
+
+.passport-book hr{
+
+margin:25px 0;
+
+border:none;
+
+border-top:1px solid rgba(255,255,255,.35);
+
+}
+
+.travel-photo1{
+
+right:110px;
+
+top:90px;
+
+}
+
+.travel-photo2{
+
+right:240px;
+
+bottom:90px;
+
+}
+
+.travel-photo3 {
+  right: 450px;
+  top: 120px;
+}
+.road-ticket{
+
+position:absolute;
+
+left:500px;
+
+bottom:90px;
+
+background:#f2d8a8;
+
+padding:22px;
+
+width:180px;
+
+font-family:"Special Elite";
+
+transform:rotate(-4deg);
+
+box-shadow:var(--shadow);
+
+}
+
+.passport-stamp{
+
+position:absolute;
+
+width:80px;
+
+height:80px;
+
+border:3px solid rgba(120,40,40,.45);
+
+border-radius:50%;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+font-family:"Special Elite";
+
+color:rgba(120,40,40,.55);
+
+transform:rotate(-18deg);
+
+}
+
+.stamp1{
+
+left:500px;
+
+top:350px;
+
+}
+
+.stamp2{
+
+right: 90px;
+
+top:350px;
+
+}
+
+.stamp3{
+  bottom: 100px;
+  right: 400px;
+}
+
+.map-piece{
+
+position:absolute;
+
+right:40px;
+
+bottom:180px;
+
+font-size:5rem;
+
+opacity:.35;
+
+transform:rotate(-15deg);
+
+}
+
+.travel-note{
+
+right:50px;
+
+bottom:50px;
+
+transform:rotate(-5deg);
+
+}
+
+/* entertainment */
+.entertainment .page{
+
+background:#ece4d7;
+
+}
+
+
+.film-strip{
+
+position:absolute;
+
+left:60px;
+
+top:180px;
+
+display:flex;
+
+gap:14px;
+
+background:#222;
+
+padding:18px;
+
+border-radius:6px;
+
+}
+
+.film-frame{
+
+width:130px;
+
+text-align:center;
+
+color:white;
+
+font-family:"Patrick Hand";
+
+font-size:1rem;
+
+}
+
+.film-frame img{
+
+width:100%;
+
+height:170px;
+
+object-fit:cover;
+
+border:4px solid #444;
+
+margin-bottom:10px;
+
+}
+
+.game-card{
+
+position:absolute;
+
+left:80px;
+
+bottom:60px;
+
+width:260px;
+
+background:#efe0bc;
+
+padding:28px;
+
+box-shadow:var(--shadow);
+
+transform:rotate(-2deg);
+
+}
+
+
+.game-card h3{
+
+font-family:"Patrick Hand";
+
+margin-bottom:18px;
+
+}
+.game-card li{
+
+margin-bottom:12px;
+
+}
+.movie-ticket{
+
+position:absolute;
+
+left:360px;
+
+bottom:110px;
+
+background:#f8d9b3;
+
+padding:24px;
+
+width:170px;
+
+font-family:"Special Elite";
+
+transform:rotate(5deg);
+
+box-shadow:var(--shadow);
+
+}
+
+/* .cassette{
+
+position:absolute;
+
+right:90px;
+
+top:120px;
+
+width:240px;
+
+height:145px;
+
+background:#454545;
+
+border-radius:8px;
+
+box-shadow:var(--shadow);
+
+}
+
+.cassette::before{
+
+content:"";
+
+position:absolute;
+
+left:50%;
+
+top:50%;
+
+transform:translate(-50%,-50%);
+
+width:130px;
+
+height:55px;
+
+background:#d8d8d8;
+
+border-radius:6px;
+
+}
+
+.cassette-label{
+
+position:absolute;
+
+left:50%;
+
+top:50%;
+
+transform:translate(-50%,-50%);
+
+font-family:"Patrick Hand";
+
+text-align:center;
+
+width:140px;
+
+z-index:2;
+
+} */
+
+.stats-mini{
+
+position:absolute;
+
+right:80px;
+
+bottom:90px;
+
+display:grid;
+
+grid-template-columns:repeat(2,170px);
+
+gap:22px;
+
+}
+
+
+.stats-mini div{
+
+background:#f7f3eb;
+
+padding:25px;
+
+text-align:center;
+
+box-shadow:var(--shadow);
+
+}
+
+.stats-mini p{
+
+font-family:"Patrick Hand";
+
+margin-top:12px;
+
+}
+
+.entertainment-photo{
+
+right:50px;
+
+top:60px;
+
+}
+
+.wiffle-photo{
+  left: 520px;
+  bottom: 20px;
+}
+
+.entertainment-note{
+
+left:700px;
+
+top:250px;
+
+}
+
+.entertainment-star{
+
+position:absolute;
+
+right:330px;
+
+top:140px;
+
+font-size:40px;
+
+color:#d8b04d;
+
+}
+
+/* relationship stats */
+.journal .page{
+
+background:
+
+repeating-linear-gradient(
+
+to bottom,
+
+#f8f5ee,
+
+#f8f5ee 41px,
+
+#d5e4f7 42px,
+
+#d5e4f7 43px
+
+);
+
+}
+
+.journal-page{
+
+margin-top:50px;
+
+width:520px;
+
+}
+
+.journal-entry{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:18px 0;
+
+border-bottom:1px dashed rgba(0,0,0,.12);
+
+font-size:1.15rem;
+
+}
+
+.journal-entry strong{
+
+font-family:"Patrick Hand";
+
+font-size:1.5rem;
+
+font-weight:normal;
+
+}
+
+.check{
+
+margin-right:12px;
+
+color:#6d9272;
+
+font-size:1.2rem;
+
+}
+
+.journal-note{
+
+position:absolute;
+
+right:90px;
+
+top:150px;
+
+width:240px;
+
+font-family:"Patrick Hand";
+
+font-size:1.8rem;
+
+line-height:1.4;
+
+transform:rotate(-5deg);
+
+color:#7b6355;
+
+}
+
+.journal-photo{
+
+right:120px;
+
+bottom:90px;
+
+}
+
+.memory-ticket{
+
+position:absolute;
+
+left:600px;
+
+bottom:100px;
+
+width:170px;
+
+padding:22px;
+
+background:#ecd7b5;
+
+font-family:"Special Elite";
+
+text-align:center;
+
+transform:rotate(6deg);
+
+box-shadow:var(--shadow);
+
+}
+
+.doodle-heart{
+
+position:absolute;
+
+left:620px;
+
+top:120px;
+
+font-size:34px;
+
+color:#d88b94;
+
+}
+
+
+.doodle-star{
+
+position:absolute;
+
+left:740px;
+
+top:240px;
+
+font-size:32px;
+
+color:#d4b24f;
+
+}
+
+/* .arrow-note{
+
+position:absolute;
+
+font-family:"Patrick Hand";
+
+font-size:2rem;
+
+color:#8b7765;
+
+opacity:.8;
+
+} */
+
+/* letter */
+
+.letter .page{
+
+background:#efe5d6;
+
+}
+
+#envelope,
+#gift{
+
+    width:300px;
+
+    display:block;
+    margin:auto;
+
+    cursor:pointer;
+    transition:.25s;
+
+}
+
+.envelope-wrapper{
+
+margin-top:80px;
+
+text-align:center;
+
+}
+
+.open-text{
+
+margin-top:20px;
+
+font-family:"Special Elite";
+
+font-size:1.4rem;
+
+opacity:.6;
+
+}
+
+#letter{
+
+display:none;
+
+margin-top:40px;
+
+}
+
+.letter-paper{
+
+    width:min(650px, 85%);
+
+    padding:45px;
+
+    margin:auto;
+
+    background:#fbf7ef;
+
+    box-shadow:var(--shadow);
+
+    font-family:"Special Elite";
+
+    font-size:1rem;
+
+    line-height:1.8;
+
+    position:relative;
+
+}
+
+
+.letter-date{
+
+margin-bottom:40px;
+
+font-family:"Special Elite";
+
+font-size:1rem;
+
+letter-spacing:2px;
+
+}
+
+.letter-photo{
+
+position:absolute;
+
+right:70px;
+
+top:90px;
+
+}
+/* 
+.letter-flower{
+
+    width:65px;
+
+    left:40px;
+
+    bottom:35px;
+
+    opacity:.9;
+
+} */
+
+/* 
+.wax-seal{
+
+position:absolute;
+
+left:580px;
+
+bottom:320px;
+
+width:60px;
+
+height:60px;
+
+border-radius:50%;
+
+background:#8f3131;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:24px;
+
+color:white;
+
+box-shadow:var(--shadow);
+
+} */
+
+/* gift */
+
+.gift .page{
+
+background:
+
+repeating-linear-gradient(
+
+45deg,
+
+#efe5d5,
+
+#efe5d5 30px,
+
+#f5eee2 30px,
+
+#f5eee2 60px
+
+);
+
+}
+
+.gift-area{
+
+margin-top:80px;
+
+text-align:center;
+
+}
+
+#giftReveal{
+
+display:none;
+
+margin-top:50px;
+
+text-align:center;
+
+}
+
+.gift-button{
+
+display:inline-block;
+
+margin-top:30px;
+
+padding:18px 40px;
+
+background:#86614d;
+
+color:white;
+
+text-decoration:none;
+
+font-family:"Patrick Hand";
+
+font-size:1.5rem;
+
+border-radius:40px;
+
+transition:.3s;
+
+}
+
+
+.gift-button:hover{
+
+transform:translateY(-4px);
+
+background:#6c4f40;
+
+}
+
+.confetti{
+
+position:absolute;
+
+width:16px;
+
+height:16px;
+
+background:#d8c08f;
+
+transform:rotate(20deg);
+
+opacity:.55;
+
+}
+
+.c1{
+
+left:180px;
+
+top:120px;
+
+}
+
+.c2{
+
+right:150px;
+
+top:220px;
+
+}
+.c3{
+
+left:260px;
+
+bottom:160px;
+
+}
+
+.c4{
+
+right:230px;
+
+bottom:100px;
+
+}
+
+
+
+/* mobile */
+@media(max-width:900px){
+
+.page{
+
+padding:35px;
+
+min-height:auto;
+
+}
+
+.timer-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.hero-photo{
+
+position:relative;
+
+left:auto;
+
+top:auto;
+
+margin-bottom:40px;
+
+}
+
+.flower{
+
+display:none;
+
+}
+
+.note{
+
+display:none;
+
+}
+
+}
